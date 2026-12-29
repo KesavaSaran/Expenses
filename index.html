@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Expenses</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACfUlEQVR42u3cwUorMRiA0WScvbbaPpJgBe1UBEGwPpobl1o3+lCCxTfQhZsuFKrUJJM5h7v3NvP5zzQ3d+L+8WWA7zSWAHEgDsRBAm2IFgGTA3EgDsRB1gfSD6uAyYE4EAfiwA4pJgfiQByIg4E+kEY7pJgciANxIA7skGJyIA7EgThwhhRMDsSBOBAHdkgxORAH4kAcOEMKJgfiQByIAzukmByIA3EgDpwhxeSwBPw8OcqwXq1cjE3jrsv+d4ij+VwTKinutqKMwlcpjroMk2P9KIvfj5BFV//kUEZf1q1Rhj58laXsOIyNfq1hHC/O0/ykt4cnl3ZXDi/mbivYPmfIcbin9HE9TQ6CM6TViSYHHkgRB+LAGdLtHVyfWuvd2outyYHbCuJAHNghJdghxW0FxIE48B7SgT6P/v+FMzkQB+JAHFS0Q/p+/2ytd+vo6szkwG0FcSAOnCElIzukuK0gDsSBHVKcIcVtBcSBOKjyDGmC/5JfwRGCBBeuHVoWmz/IKRO3FfofR/oXvHiljMmBHdJgh9TkwG0FcYSMew++ypocVHGG9OtX2Q5pIWdI2wI/tWnvtoI4EAd2SLFDCuIgfxyTG/843r/1NDnwHlIvIS15ckyXMxe1XyvZVPmplOGZg7riMDx6tHpNiCHxn+mtPv5Uxu0s8ZWKk+VJrk/7evfikm+bxdB2SI2Qwlcp5+QwRQr/zSklDoIzpPgqizgQB+IAZ0gxORAH4kAcOEOKyYE4EAfiADukmByIA3EgDpwhxeRAHIgDceCB1CJgciAOxIE4cIYUkwNxIA7EgR1SMDkQB+JAHDhDismBOBAH4sAOKZgciANxIA7S+QTavmX5MMCmYgAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Expenses">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1f2a">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font:16px/1.35 -apple-system,system-ui,sans-serif;color:#fff;background:radial-gradient(60% 40% at 12% 8%,rgba(80,220,160,.55),transparent 60%),radial-gradient(50% 40% at 92% 28%,rgba(90,140,255,.5),transparent 60%),linear-gradient(160deg,#0b1f2a,#12384a 55%,#0f5a4a) fixed}
+main{max-width:480px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
+.c{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);border-radius:22px;padding:16px;margin-bottom:14px;-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.r{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.seg{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+button,input{font:inherit;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.1);min-width:0}
+button{min-height:46px;padding:0 12px;font-weight:600;white-space:nowrap}
+input{width:100%;height:52px;padding:0 14px;margin-top:10px;font-size:17px}
+input::placeholder{color:rgba(255,255,255,.6)}
+button.on{background:rgba(255,255,255,.92);color:#10302a;border-color:transparent}
+#b{width:100%;height:54px;margin-top:14px;font-size:17px;background:linear-gradient(135deg,rgba(80,230,170,.55),rgba(60,170,140,.55));border-color:rgba(140,255,200,.6)}
+small{color:rgba(255,255,255,.72)}
+.big{font-size:34px;font-weight:700;margin:2px 0 12px}.mid{font-size:19px;font-weight:700}
+li{list-style:none;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}ul{padding:0;margin:8px 0 0}
+.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t div,.t small{display:block;overflow:hidden;text-overflow:ellipsis}
+.amt{white-space:nowrap;font-weight:600}
+.in{color:#7dffc0}.out{color:#ff9d8f}.sm{min-height:36px;font-size:14px;font-weight:500}
+</style>
+</head>
+<body>
+<main>
+<section class="c"><small>Balance</small><div class="big" id="bal">₹0</div>
+<div class="r"><div><small>Credit</small><div class="mid in" id="cr">₹0</div></div><div style="text-align:right"><small>Debit</small><div class="mid out" id="db">₹0</div></div></div></section>
+<form class="c" id="f"><div class="seg"><button type="button" id="tc">Credit</button><button type="button" id="td" class="on">Debit</button></div>
+<input id="a" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="Amount (₹)" required>
+<input id="w" placeholder="What is it for?" maxlength="100" required>
+<button id="b">Save</button><small id="m" role="status"></small></form>
+<section class="c"><div class="r"><b>Entries</b><span class="r"><button type="button" class="sm" id="imp">Import</button><button type="button" class="sm" id="exp">Export</button></span></div>
+<input id="file" type="file" accept=".json" hidden><ul id="l"></ul></section>
+<small>Saved on this phone. Works offline. Nothing is ever deleted.</small>
+</main>
+<script>
+const KEY='expenses-v1',$=i=>document.getElementById(i);
+const fm=n=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+let items=[],type='Debit';
+try{items=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('exp',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()});
+async function idbSet(v){try{(await idb()).transaction('k','readwrite').objectStore('k').put(v,'items')}catch(e){}}
+async function idbGet(){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get('items');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+function persist(){const s=JSON.stringify(items);let ok=true;try{localStorage.setItem(KEY,s)}catch(e){ok=false}idbSet(s);return ok}
+function merge(arr){const ids=new Set(items.map(x=>x.id));let n=0;
+  for(const x of arr)if(x&&x.id&&x.amount>0&&(x.type==='Credit'||x.type==='Debit')&&!ids.has(String(x.id))){items.push({id:String(x.id),type:x.type,amount:+x.amount,note:String(x.note||''),at:+x.at||Date.now()});n++}
+  return n}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+function pick(t){type=t;$('tc').className=t=='Credit'?'on':'';$('td').className=t=='Debit'?'on':''}
+$('tc').onclick=()=>pick('Credit');$('td').onclick=()=>pick('Debit');
+function draw(){
+  items.sort((a,b)=>b.at-a.at);let c=0,d=0;items.forEach(x=>x.type==='Credit'?c+=x.amount:d+=x.amount);
+  $('bal').textContent=fm(c-d);$('cr').textContent=fm(c);$('db').textContent=fm(d);
+  const rows=items.map(x=>{const li=document.createElement('li');li.className='r';const t=document.createElement('div');t.className='t';
+    const n=document.createElement('div');n.textContent=x.note;const s=document.createElement('small');
+    s.textContent=new Date(x.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});t.append(n,s);
+    const a=document.createElement('span');a.className='amt '+(x.type==='Credit'?'in':'out');a.textContent=(x.type==='Credit'?'+':'-')+fm(x.amount);
+    li.append(t,a);return li});
+  if(!rows.length){const li=document.createElement('li');li.textContent='No entries yet.';rows.push(li)}
+  $('l').replaceChildren(...rows)}
+$('f').onsubmit=e=>{e.preventDefault();
+  const amount=parseFloat($('a').value),note=$('w').value.trim();if(!(amount>0)||!note)return;
+  const at=Date.now();items.push({id:at+'-'+Math.random().toString(36).slice(2,7),type,amount,note,at});
+  const ok=persist();$('f').reset();$('m').textContent=ok?'Saved.':'Saved, but storage is limited. Tap Export for a backup.';draw()};
+function save(name,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+$('exp').onclick=()=>{
+  const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  const csv='\ufeffDate,Type,Amount,Purpose\n'+[...items].reverse().map(x=>[q(new Date(x.at).toLocaleString('en-IN')),x.type,x.amount,q(x.note)].join(',')).join('\n');
+  save('Expenses.csv',csv,'text/csv');setTimeout(()=>save('Expenses-backup.json',JSON.stringify(items),'application/json'),600);
+  $('m').textContent='Exported an Excel file and a backup file.'};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const n=merge(JSON.parse(await f.text()));persist();draw();$('m').textContent='Imported '+n+' entries.'}catch(err){$('m').textContent='Use the Expenses-backup.json file.'}
+  e.target.value=''};
+draw();
+idbGet().then(s=>{try{const n=merge(JSON.parse(s||'[]'));if(n){persist();draw()}}catch(e){}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
